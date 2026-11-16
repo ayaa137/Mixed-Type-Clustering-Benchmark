@@ -77,6 +77,34 @@ Run regression checks, including invalid-input rejection and CSV/YAML round trip
 Rscript tests/test_pilot.R
 ```
 
+## Pilot 001 exploratory sanity check
+
+After generation, run from the repository root with `ggplot2` and `yaml` installed:
+
+```powershell
+Rscript scripts/02_pilot_sanity_check.R
+```
+
+The script loads the three existing pilot files, restores feature types from
+metadata, and matches generating labels by observation ID in a separate
+diagnostic data frame. It leaves the input CSV files unchanged. It prints
+dimensions, classes, cluster counts, level frequencies, and numeric summaries.
+
+Outputs are `numeric_by_cluster.png` (boxplots and individual observations),
+`categorical_by_cluster.png`, and `ordinal_by_cluster.png` (level proportions
+within each true cluster) in `results/figures/pilot_001/`. The compact table
+`results/metrics/pilot_001_summary.csv` has one row per true cluster with its
+sample size, numeric mean/SD/min/quartiles/max, and counts for all nominal and
+ordinal levels, including zeros. Category proportions use each cluster's size
+as denominator because realized cluster counts differ. Ordinal levels retain
+their order and are not averaged as numeric measurements.
+
+Assumption: label IDs refer to 1-based feature CSV data rows, following the
+generation export contract. Unknown levels, missing values, invalid IDs, or
+inconsistent schemas/counts stop the script. These plots are exploratory checks
+of the generated data, not evaluations of clustering performance. No clustering
+algorithm or full benchmark is implemented by this script.
+
 ## Main pipeline
 
 Synthetic data generation → Clustering → Numerical evaluation → Dimensionality reduction → Visual evaluation → Comparative analysis
