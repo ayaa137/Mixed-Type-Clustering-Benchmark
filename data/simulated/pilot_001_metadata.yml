@@ -1,0 +1,137 @@
+scenario:
+  scenario_id: pilot_001
+  seed: 20261119
+  clusters: 3
+  observations: 100
+  variables: 3
+  variable_composition: E
+  cluster_overlap: 0.01
+  cluster_balance: 1
+  categorical_levels: 4
+  ordinal_levels: 8
+  repetition: 1
+reference: https://doi.org/10.1007/s11634-024-00595-5 (Section 4.2, Table 2)
+software:
+  R: 4.6.2
+  MixSim: 1.1.8
+  yaml: 2.3.12
+rng:
+- Mersenne-Twister
+- Inversion
+- Rejection
+generation:
+  method: MixSim::MixSim + MixSim::simdataset
+  overlap_measure: BarOmega (average pairwise overlap, continuous mixture)
+  achieved_average_overlap: 0.01000019858676382
+  achieved_maximum_overlap: 0.02997186120717704
+  overlap_tolerance: 9.99999999999999955e-07
+  mixing_proportions:
+  - 0.33333333333333331
+  - 0.33333333333333331
+  - 0.33333333333333331
+  balance_interpretation: Equal generating probabilities; realized counts vary
+  allocation: Native simdataset allocation; rows shuffled jointly with labels
+  cluster_counts:
+    cluster_1: 34
+    cluster_2: 35
+    cluster_3: 31
+  parameters:
+    sph: no
+    hom: no
+    ecc: 0.90000000000000002
+    int:
+    - 0.0
+    - 1.0
+    resN: 100
+    eps: 9.99999999999999955e-07
+    lim: 1000000.0
+  means:
+  - - 0.75795416557230055
+    - 0.23289299407042563
+    - 0.41043956484645605
+  - - 0.41906082024797797
+    - 0.70321918115951121
+    - 0.18502302817068994
+  - - 0.50416134111583233
+    - 0.05507467780262232
+    - 0.64588623633608222
+  covariances:
+  - - - 0.00684466287897689
+      - -0.00049319915863089
+      - 0.00400498621924503
+    - - -0.00049319915863089
+      - 0.00354640255908897
+      - -0.00224324967517999
+    - - 0.00400498621924503
+      - -0.00224324967517999
+      - 0.00883110563451539
+  - - - 0.00768652769390268
+      - 0.00058863764656821
+      - -0.00536555799274062
+    - - 0.00058863764656821
+      - 0.00573611855931919
+      - 0.00231654344173202
+    - - -0.00536555799274062
+      - 0.00231654344173202
+      - 0.02007985857692273
+  - - - 0.01156508215883859
+      - 0.00780153142468323
+      - -0.00125436423504084
+    - - 0.00780153142468323
+      - 0.01261171280733998
+      - -0.0027459105569897
+    - - -0.00125436423504084
+      - -0.0027459105569897
+      - 0.00688156406618076
+transformation:
+  method: Pooled empirical quantiles, type 7, right-closed bins, infinite endpoints
+  labels_used: no
+  overlap_note: Target controls continuous mixture; discretized overlap is not guaranteed
+  features:
+    numeric_1:
+      type: numeric
+      source_column: 1
+    categorical_1:
+      type: categorical
+      source_column: 2
+      levels:
+      - cat_1
+      - cat_2
+      - cat_3
+      - cat_4
+      ordered: no
+      boundaries:
+      - 0.15070506012143178
+      - 0.25313421194670183
+      - 0.64655576954101046
+    ordinal_1:
+      type: ordinal
+      source_column: 3
+      levels:
+      - ord_1
+      - ord_2
+      - ord_3
+      - ord_4
+      - ord_5
+      - ord_6
+      - ord_7
+      - ord_8
+      ordered: yes
+      boundaries:
+      - 0.14022724183939803
+      - 0.24033615645948084
+      - 0.32019417720160243
+      - 0.41911840163996794
+      - 0.47015458707659225
+      - 0.55855554274222141
+      - 0.65610647820397083
+export:
+  feature_columns:
+  - numeric_1
+  - categorical_1
+  - ordinal_1
+  labels_columns:
+  - observation_id
+  - true_cluster
+  alignment: Labels observation_id is the 1-based feature CSV data row number
+  csv_note: CSV loses factor types; restore levels and ordering using transformation.features

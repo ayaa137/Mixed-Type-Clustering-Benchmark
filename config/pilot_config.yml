@@ -6,4 +6,6 @@ variables: 3
 variable_composition: E
 cluster_overlap: 0.01
 cluster_balance: 1
+categorical_levels: 4
+ordinal_levels: 8
 repetition: 1
