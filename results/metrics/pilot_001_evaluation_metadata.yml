@@ -1,0 +1,50 @@
+scenario_id: pilot_001
+metric:
+  name: Adjusted Rand Index (ARI)
+  definition: Hubert-Arabie chance-adjusted pair-counting agreement between partitions.
+    ARI = (S - A*B/T) / ((A+B)/2 - A*B/T), where S=sum_ij choose(n_ij,2), A=sum_i
+    choose(a_i,2), B=sum_j choose(b_j,2), T=choose(n,2). Value 1 denotes identical
+    partitions; expected value under fixed-margin random partitions is 0; negative
+    values are possible.
+  package: mclust
+  function_used: mclust::adjustedRandIndex
+  package_version: 6.1.3
+  label_handling: Permutation-invariant; cluster numbers passed directly without relabeling
+software:
+  R: 4.6.2
+  yaml: 2.3.12
+input_files:
+  true_labels: data/simulated/pilot_001_labels.csv
+  assignments: results/runs/pilot_001_cluster_assignments.csv
+  clustering_metadata: results/runs/pilot_001_clustering_metadata.yml
+input_md5:
+  data/simulated/pilot_001_labels.csv: f24750f67e920068003d4851ca935a25
+  results/runs/pilot_001_cluster_assignments.csv: 058ba705f38474df060be4893d071b30
+  results/runs/pilot_001_clustering_metadata.yml: 2fbe7784efc457b18dfd7529ca257506
+observations: 100
+alignment: Unique IDs 1..100 required in both files; predictions matched to true-label
+  IDs; no rows dropped
+runtime_source: Saved runtime_seconds from clustering metadata, copied without remeasurement
+successful_methods:
+- huang
+- gower_kproto
+- gower_pam
+status_definition:
+  success: ARI calculated on all 100 observations
+  clustering_failure: Clustering failed; ARI skipped
+  evaluation_failure: Successful clustering record could not be evaluated
+method_diagnostics:
+- method: huang
+  status: success
+  warnings: ''
+  errors: ''
+- method: gower_kproto
+  status: success
+  warnings: ''
+  errors: ''
+- method: gower_pam
+  status: success
+  warnings: ''
+  errors: ''
+warnings: []
+errors: []

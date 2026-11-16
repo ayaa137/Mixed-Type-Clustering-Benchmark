@@ -1,0 +1,128 @@
+scenario_id: pilot_001
+observations: 100
+clusters_requested: 3
+feature_columns:
+- numeric_1
+- categorical_1
+- ordinal_1
+feature_classes:
+  numeric_1: numeric
+  categorical_1: factor
+  ordinal_1:
+  - ordered
+  - factor
+input_files:
+- data/simulated/pilot_001_features.csv
+- data/simulated/pilot_001_metadata.yml
+true_labels_used: no
+observation_id_contract: 1-based feature CSV data row number
+software:
+  R: 4.6.2
+  yaml: 2.3.12
+runtime_definition: Elapsed seconds for validation, package loading, seed setup and
+  method fit; PAM includes daisy computation; excludes file I/O
+failure_export: A failed method has NA assignments; error details are recorded and
+  other methods continue
+ordinal_note: Huang ignores ordinal order; Gower kproto uses empirical ranks; daisy
+  uses ordered level scores
+methods:
+  huang:
+    method: huang
+    status: success
+    runtime_seconds: 2.83999999999999986
+    seed: 20261119
+    rng:
+    - Mersenne-Twister
+    - Inversion
+    - Rejection
+    parameters:
+      k: 3
+      type: huang
+      nstart: 20
+      iter.max: 100
+      init: ~
+      lambda: ~
+      na.rm: 'no'
+      keep.data: no
+      verbose: no
+    ordinal_handling: Ordered factor retained as input but treated as nominal by Huang
+      simple matching
+    package_versions:
+      clustMixType: 0.5.2
+    warnings: []
+    messages: []
+    errors: []
+    diagnostics:
+      effective_lambda: 0.03385329575113607
+      iterations: 7.0
+      converged: yes
+  gower_kproto:
+    method: gower_kproto
+    status: success
+    runtime_seconds: 1.56999999999999984
+    seed: 20261119
+    rng:
+    - Mersenne-Twister
+    - Inversion
+    - Rejection
+    parameters:
+      k: 3
+      type: gower
+      nstart: 20
+      iter.max: 100
+      init: ~
+      lambda:
+      - 1.0
+      - 1.0
+      - 1.0
+      na.rm: 'no'
+      keep.data: no
+      verbose: no
+    ordinal_handling: Ordered factor treated using range-normalized empirical ranks
+      (average ranks for ties)
+    package_versions:
+      clustMixType: 0.5.2
+    warnings: []
+    messages: []
+    errors: []
+    diagnostics:
+      effective_lambda:
+      - 1.0
+      - 1.0
+      - 1.0
+      iterations: 4.0
+      converged: yes
+  gower_pam:
+    method: gower_pam
+    status: success
+    runtime_seconds: 0.00999999999999979
+    seed: ~
+    rng: ~
+    parameters:
+      daisy:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        type: []
+      pam:
+        k: 3
+        diss: yes
+        variant: original
+        medoids: ~
+        nstart: .na.integer
+        do.swap: yes
+        cluster.only: yes
+        keep.diss: no
+        keep.data: no
+        trace.lev: 0
+    ordinal_handling: daisy ordered-factor standard scoring uses level codes, then
+      range normalization
+    package_versions:
+      cluster: 2.1.8.3
+    warnings: []
+    messages: []
+    errors: []
+    diagnostics: []
