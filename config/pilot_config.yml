@@ -1,0 +1,9 @@
+scenario_id: pilot_001
+seed: 20261119
+clusters: 3
+observations: 100
+variables: 3
+variable_composition: E
+cluster_overlap: 0.01
+cluster_balance: 1
+repetition: 1

@@ -1,0 +1,8 @@
+Factor,Values
+Number of clusters (K),"3, 8"
+Observations (n),"100, 1000"
+Variables (p),"3, 9"
+Non-numeric variable composition,"C, O, E"
+Cluster overlap (BarOmega),"0.01, 0.1"
+Cluster balance (PiLow),"0.05, 1"
+Repetitions,"10"
