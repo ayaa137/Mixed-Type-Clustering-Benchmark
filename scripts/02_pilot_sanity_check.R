@@ -4,7 +4,11 @@ for (package in c("ggplot2", "yaml")) {
   if (!requireNamespace(package, quietly = TRUE)) {
     stop("Required R package is not installed: ", package, call. = FALSE)
   }
-  suppressPackageStartupMessages(library(package, character.only = TRUE))
+  if (package == "ggplot2") {
+    suppressPackageStartupMessages(library(ggplot2))
+  } else {
+    suppressPackageStartupMessages(library(package, character.only = TRUE))
+  }
 }
 
 check <- function(condition, message) {
