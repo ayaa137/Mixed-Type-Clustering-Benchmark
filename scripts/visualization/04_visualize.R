@@ -1,4 +1,4 @@
-# Run from the repository root: Rscript scripts/04_visualize.R
+# Run from the repository root: Rscript scripts/visualization/04_visualize.R
 source("R/clustering.R")
 source("R/metrics.R")
 source("R/visualization.R")

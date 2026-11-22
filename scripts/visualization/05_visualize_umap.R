@@ -1,4 +1,4 @@
-# Run from the repository root: Rscript scripts/05_visualize_umap.R
+# Run from the repository root: Rscript scripts/visualization/05_visualize_umap.R
 source("R/clustering.R")
 source("R/metrics.R")
 source("R/visualization.R")
