@@ -1,0 +1,17 @@
+numerical_commit: ce86ea2a0cf31b0c330fd9750b9c86ffe9defa2b
+numerical_path: handoff/bench_s022_numerical/
+export_newlines: CRLF restored only when matching pinned SHA-256
+visual_seed: 20261119
+fitted_neighbors: 15
+evaluation_k: 15
+visual_source_sha256:
+  scripts/run_bench_s022_visual_synthesis.R: d0823438063d1c836690b79e6035d54034c4829b097a1539bd7663b4767b982a
+  R/benchmark_visualization.R: 72f1f756d19e0b0d626c33568738864fb01eca84af65e68bc9d818d4a7d44bf8
+  R/benchmark_manifest.R: 29322817b4bd40f9b3eff2200a16373be69ddf7b3801436467433a067f340cad
+  R/benchmark_result_bundle.R: 18f5dac3f6bef5deeb5ba97379b06bf392f692a6518e45db223481dae4d0eb81
+archive_privacy:
+  change: Replaced eight source.root fields with redacted-local-root. Coordinates
+    and comparison CSV are byte-identical.
+  original_run_metadata_sha256: 343688e3feb41681ab944153da758effd9604c829b47a027096f980654054b21
+  sanitized_run_metadata_sha256: 32d14f920a49de72e3a221918290134be8964c6dbc55a39f64a1ed875f4904b9
+  original_runner_sha256: 06571ae7e20461ac863f9bc2cf3f290ae6d4234e959db16e992a805095178840

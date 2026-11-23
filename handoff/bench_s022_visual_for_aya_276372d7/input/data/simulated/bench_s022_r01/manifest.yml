@@ -1,0 +1,277 @@
+schema_version: '1.0'
+dataset_id: bench_s022_r01
+scenario_id: bench_s022
+scenario_number: 22
+repetition: 1
+scenario:
+  n_observations: 100
+  n_features: 9
+  n_clusters: 3
+  variable_composition: E
+  cluster_overlap: 0.01
+  cluster_balance: 1.0
+generation:
+  seed: 20262201
+  rng_kind:
+  - Mersenne-Twister
+  - Inversion
+  - Rejection
+  parameters:
+    BarOmega: 0.01
+    K: 3
+    p: 9
+    PiLow: 1.0
+    sph: no
+    hom: no
+    ecc: 0.90000000000000002
+    int:
+    - 0.0
+    - 1.0
+    resN: 100
+    eps: 9.99999999999999955e-07
+    lim: 1000000.0
+  expected_mixing_proportions:
+  - 0.33333333333333331
+  - 0.33333333333333331
+  - 0.33333333333333331
+  overlap_tolerance: 9.99999999999999955e-07
+  proportion_tolerance: 1.00000000000000004e-10
+  sampling:
+    'n': 100
+    n.noise: 0
+    n.out: 0
+  allocation: Native simdataset allocation; rows and labels shuffled jointly
+  software:
+    R: 4.6.2
+    MixSim: 1.1.8
+    yaml: 2.3.12
+  mixsim_fail: 0
+  original_mixing_proportions:
+  - 0.33333333333333331
+  - 0.33333333333333331
+  - 0.33333333333333331
+  original_average_overlap: 0.01000074128536789
+  original_maximum_overlap: 0.01363356952662814
+  balance_method: Stock MixSim equal-weight mixture
+  fixed_weight_unscaled_overlap: 0.01000074128536789
+  covariance_multiplier: 1.0
+  mixing_proportions:
+  - 0.33333333333333331
+  - 0.33333333333333331
+  - 0.33333333333333331
+  achieved_average_overlap: 0.01000074128536789
+  achieved_maximum_overlap: 0.01363356952662814
+  realized_cluster_counts:
+  - 40
+  - 28
+  - 32
+  realized_cluster_proportions:
+  - 0.40000000000000002
+  - 0.28000000000000003
+  - 0.32000000000000001
+  overlap_scope: Underlying continuous Gaussian mixture
+  discretization: Pooled type-7 quantiles; right-closed bins
+  warnings: []
+features:
+- name: numeric_1
+  type: numeric
+  source_column: 1
+- name: categorical_1
+  type: categorical
+  source_column: 2
+  ordered: no
+  levels:
+  - cat_1
+  - cat_2
+  - cat_3
+  - cat_4
+  boundaries:
+  - 0.28831260502472966
+  - 0.56344620071804208
+  - 0.75304048479569574
+  counts:
+  - 25
+  - 25
+  - 25
+  - 25
+- name: categorical_2
+  type: categorical
+  source_column: 3
+  ordered: no
+  levels:
+  - cat_1
+  - cat_2
+  - cat_3
+  - cat_4
+  boundaries:
+  - -0.01640117289132132
+  - 0.12741675259858909
+  - 0.26067894286560678
+  counts:
+  - 25
+  - 25
+  - 25
+  - 25
+- name: categorical_3
+  type: categorical
+  source_column: 4
+  ordered: no
+  levels:
+  - cat_1
+  - cat_2
+  - cat_3
+  - cat_4
+  boundaries:
+  - 0.14727932561322055
+  - 0.34119783595698738
+  - 0.63053795891655973
+  counts:
+  - 25
+  - 25
+  - 25
+  - 25
+- name: categorical_4
+  type: categorical
+  source_column: 5
+  ordered: no
+  levels:
+  - cat_1
+  - cat_2
+  - cat_3
+  - cat_4
+  boundaries:
+  - 0.40202611636121643
+  - 0.69347068910010279
+  - 0.88278802707443016
+  counts:
+  - 25
+  - 25
+  - 25
+  - 25
+- name: ordinal_1
+  type: ordinal
+  source_column: 6
+  ordered: yes
+  levels:
+  - ord_1
+  - ord_2
+  - ord_3
+  - ord_4
+  - ord_5
+  - ord_6
+  - ord_7
+  - ord_8
+  boundaries:
+  - 0.21828020099036091
+  - 0.46327264671960622
+  - 0.57757847777604576
+  - 0.66088338938253899
+  - 0.70741295638780088
+  - 0.8237228400474047
+  - 0.94766993310763481
+  counts:
+  - 13
+  - 12
+  - 13
+  - 12
+  - 12
+  - 13
+  - 12
+  - 13
+- name: ordinal_2
+  type: ordinal
+  source_column: 7
+  ordered: yes
+  levels:
+  - ord_1
+  - ord_2
+  - ord_3
+  - ord_4
+  - ord_5
+  - ord_6
+  - ord_7
+  - ord_8
+  boundaries:
+  - -0.04472719733426199
+  - 0.06257239369190468
+  - 0.13608820359017876
+  - 0.21146703257510241
+  - 0.33466077023509222
+  - 0.55654771039282036
+  - 0.70459610822155849
+  counts:
+  - 13
+  - 12
+  - 13
+  - 12
+  - 12
+  - 13
+  - 12
+  - 13
+- name: ordinal_3
+  type: ordinal
+  source_column: 8
+  ordered: yes
+  levels:
+  - ord_1
+  - ord_2
+  - ord_3
+  - ord_4
+  - ord_5
+  - ord_6
+  - ord_7
+  - ord_8
+  boundaries:
+  - 0.26594878008993961
+  - 0.36419305962982584
+  - 0.45353279896636067
+  - 0.53077483829664507
+  - 0.60693626775251064
+  - 0.66769899922364562
+  - 0.75257789078435067
+  counts:
+  - 13
+  - 12
+  - 13
+  - 12
+  - 12
+  - 13
+  - 12
+  - 13
+- name: ordinal_4
+  type: ordinal
+  source_column: 9
+  ordered: yes
+  levels:
+  - ord_1
+  - ord_2
+  - ord_3
+  - ord_4
+  - ord_5
+  - ord_6
+  - ord_7
+  - ord_8
+  boundaries:
+  - -0.1173461370225206
+  - 0.10092936927169159
+  - 0.15233550347860517
+  - 0.22825695797468326
+  - 0.31154558894435791
+  - 0.45013150175738337
+  - 0.5402672887918728
+  counts:
+  - 13
+  - 12
+  - 13
+  - 12
+  - 12
+  - 13
+  - 12
+  - 13
+files:
+  features:
+    path: data/simulated/bench_s022_r01/features.csv
+    sha256: 489a277be6c46ef0280415f4f47a03e53768631508f65f5bd4b37f918d29d18f
+  true_labels:
+    path: data/simulated/bench_s022_r01/true_labels.csv
+    sha256: da7e8dcce8fcbdde63cdc4627d06c16dea7c18f564bf1198dbba80835b677f5e

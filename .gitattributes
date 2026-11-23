@@ -1,0 +1,5 @@
+/handoff/bench_s022_visual_for_aya_276372d7/** -text
+/R/benchmark_visualization.R text eol=lf
+/R/benchmark_manifest.R text eol=lf
+/R/benchmark_result_bundle.R text eol=lf
+/scripts/run_bench_s022_visual_synthesis.R text eol=lf
