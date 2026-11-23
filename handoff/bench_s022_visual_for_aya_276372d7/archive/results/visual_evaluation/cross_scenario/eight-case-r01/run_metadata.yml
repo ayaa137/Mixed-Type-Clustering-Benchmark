@@ -1,0 +1,716 @@
+schema_version: '1.0'
+status: complete
+run_id: eight-case-r01
+cases:
+  bench_s014_r01:
+    status: success
+    embedding_source: verified coordinates from four-case-r01
+    warnings: []
+    pair_table_bytes: 398096.0
+    source:
+      root: redacted-local-root
+      manifest: data/simulated/bench_s014_r01/manifest.yml
+      features: data/simulated/bench_s014_r01/features.csv
+      manifest_sha256: 2cb160e550b0f82bf61a11f13ec4043ac36fb53a2faabacc043a2c46850cd9f3
+      feature_sha256: 61490493fe6407f2e33d3f1e7145063b2120321b6cbd8a37fc0e99d4abfe098a
+      registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+    generation_seed: 20261401
+    scenario:
+      n_observations: 100
+      n_features: 9
+      n_clusters: 3
+      variable_composition: C
+      cluster_overlap: 0.01
+      cluster_balance: 1.0
+    settings:
+      R: 4.6.2
+      platform: x86_64-w64-mingw32
+      packages:
+        FactoMineR: '2.18'
+        cluster: 2.1.8.3
+        uwot: 0.2.5
+        ggplot2: 4.0.4
+      ordinal_levels: {}
+      famd:
+        ncp: 2
+        graph: no
+        seed: 20261119
+      famd_ordinal: Nominal indicators discard ordinal order.
+      gower:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        ordinal_scoring: Range-normalized ordered level codes
+      umap:
+        n_components: 2
+        n_neighbors: 15
+        min_dist: 0.10000000000000001
+        spread: 1.0
+        init: spectral
+        n_threads: 1
+        n_sgd_threads: 1
+        fast_sgd: no
+        ret_model: no
+        seed: 20261119
+        n_epochs: 500
+        batch: no
+        verbose: no
+      rng_kind:
+      - Mersenne-Twister
+      - Inversion
+      - Rejection
+    original_elapsed_seconds: 3.41000000000000014
+  bench_s018_r01:
+    status: success
+    embedding_source: verified coordinates from four-case-r01
+    warnings: []
+    pair_table_bytes: 398096.0
+    source:
+      root: redacted-local-root
+      manifest: data/simulated/bench_s018_r01/manifest.yml
+      features: data/simulated/bench_s018_r01/features.csv
+      manifest_sha256: cf670cdbae091b743680b89a3a61184f23dfd782bb202ed63275fa078469108a
+      feature_sha256: 48cd3f881b015b32148a9ba8643e76637c2da8f82898c1af4d0141c24d694c22
+      registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+    generation_seed: 20261801
+    scenario:
+      n_observations: 100
+      n_features: 9
+      n_clusters: 3
+      variable_composition: O
+      cluster_overlap: 0.01
+      cluster_balance: 1.0
+    settings:
+      R: 4.6.2
+      platform: x86_64-w64-mingw32
+      packages:
+        FactoMineR: '2.18'
+        cluster: 2.1.8.3
+        uwot: 0.2.5
+        ggplot2: 4.0.4
+      ordinal_levels:
+        ordinal_1:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_2:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_3:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_4:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_5:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_6:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_7:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_8:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+      famd:
+        ncp: 2
+        graph: no
+        seed: 20261119
+      famd_ordinal: Nominal indicators discard ordinal order.
+      gower:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        ordinal_scoring: Range-normalized ordered level codes
+      umap:
+        n_components: 2
+        n_neighbors: 15
+        min_dist: 0.10000000000000001
+        spread: 1.0
+        init: spectral
+        n_threads: 1
+        n_sgd_threads: 1
+        fast_sgd: no
+        ret_model: no
+        seed: 20261119
+        n_epochs: 500
+        batch: no
+        verbose: no
+      rng_kind:
+      - Mersenne-Twister
+      - Inversion
+      - Rejection
+    original_elapsed_seconds: 0.82999999999999918
+  bench_s022_r01:
+    status: success
+    embedding_source: verified coordinates from four-case-r01
+    warnings: []
+    pair_table_bytes: 398096.0
+    source:
+      root: redacted-local-root
+      manifest: data/simulated/bench_s022_r01/manifest.yml
+      features: data/simulated/bench_s022_r01/features.csv
+      manifest_sha256: bb0d6a8bef7a1af700f9f001310bbbeeff1cfb8199297a8b1d81d575e8a8a19f
+      feature_sha256: 489a277be6c46ef0280415f4f47a03e53768631508f65f5bd4b37f918d29d18f
+      registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+    generation_seed: 20262201
+    scenario:
+      n_observations: 100
+      n_features: 9
+      n_clusters: 3
+      variable_composition: E
+      cluster_overlap: 0.01
+      cluster_balance: 1.0
+    settings:
+      R: 4.6.2
+      platform: x86_64-w64-mingw32
+      packages:
+        FactoMineR: '2.18'
+        cluster: 2.1.8.3
+        uwot: 0.2.5
+        ggplot2: 4.0.4
+      ordinal_levels:
+        ordinal_1:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_2:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_3:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_4:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+      famd:
+        ncp: 2
+        graph: no
+        seed: 20261119
+      famd_ordinal: Nominal indicators discard ordinal order.
+      gower:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        ordinal_scoring: Range-normalized ordered level codes
+      umap:
+        n_components: 2
+        n_neighbors: 15
+        min_dist: 0.10000000000000001
+        spread: 1.0
+        init: spectral
+        n_threads: 1
+        n_sgd_threads: 1
+        fast_sgd: no
+        ret_model: no
+        seed: 20261119
+        n_epochs: 500
+        batch: no
+        verbose: no
+      rng_kind:
+      - Mersenne-Twister
+      - Inversion
+      - Rejection
+    original_elapsed_seconds: 0.82000000000000028
+  bench_s021_r01:
+    status: success
+    embedding_source: verified coordinates from four-case-r01
+    warnings: []
+    pair_table_bytes: 398096.0
+    source:
+      root: redacted-local-root
+      manifest: data/simulated/bench_s021_r01/manifest.yml
+      features: data/simulated/bench_s021_r01/features.csv
+      manifest_sha256: 9d2b3d199e6f3cf48d3fdf036236c45fa2973a2e44f7e328b765b0474508c0ea
+      feature_sha256: 620acb181cb3526f1910e02d953df1a499d0ef8e536d3740eed2ed40e23a1762
+      registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+    generation_seed: 20262101
+    scenario:
+      n_observations: 100
+      n_features: 9
+      n_clusters: 3
+      variable_composition: E
+      cluster_overlap: 0.01
+      cluster_balance: 0.05
+    settings:
+      R: 4.6.2
+      platform: x86_64-w64-mingw32
+      packages:
+        FactoMineR: '2.18'
+        cluster: 2.1.8.3
+        uwot: 0.2.5
+        ggplot2: 4.0.4
+      ordinal_levels:
+        ordinal_1:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_2:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_3:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_4:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+      famd:
+        ncp: 2
+        graph: no
+        seed: 20261119
+      famd_ordinal: Nominal indicators discard ordinal order.
+      gower:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        ordinal_scoring: Range-normalized ordered level codes
+      umap:
+        n_components: 2
+        n_neighbors: 15
+        min_dist: 0.10000000000000001
+        spread: 1.0
+        init: spectral
+        n_threads: 1
+        n_sgd_threads: 1
+        fast_sgd: no
+        ret_model: no
+        seed: 20261119
+        n_epochs: 500
+        batch: no
+        verbose: no
+      rng_kind:
+      - Mersenne-Twister
+      - Inversion
+      - Rejection
+    original_elapsed_seconds: 0.0
+  bench_s062_r01:
+    status: success
+    embedding_source: fresh label-free fit
+    warnings: []
+    elapsed_seconds: 2.75
+    pair_table_bytes: 398096.0
+    source:
+      root: redacted-local-root
+      manifest: data/simulated/bench_s062_r01/manifest.yml
+      features: data/simulated/bench_s062_r01/features.csv
+      manifest_sha256: 9fd42e0472edfcaf773b9159d138648975c730bf8d9bdb5ab042478a9541afcc
+      feature_sha256: a149d46439dc7627ac3dd85a493680cb537b38a55e5296191a9c0d246492d115
+      registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+    generation_seed: 20266201
+    scenario:
+      n_observations: 100
+      n_features: 9
+      n_clusters: 8
+      variable_composition: C
+      cluster_overlap: 0.01
+      cluster_balance: 1.0
+    settings:
+      R: 4.6.2
+      platform: x86_64-w64-mingw32
+      packages:
+        FactoMineR: '2.18'
+        cluster: 2.1.8.3
+        uwot: 0.2.5
+        ggplot2: 4.0.4
+      ordinal_levels: {}
+      famd:
+        ncp: 2
+        graph: no
+        seed: 20261119
+      famd_ordinal: Nominal indicators discard ordinal order.
+      gower:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        ordinal_scoring: Range-normalized ordered level codes
+      umap:
+        n_components: 2
+        n_neighbors: 15
+        min_dist: 0.10000000000000001
+        spread: 1.0
+        init: spectral
+        n_threads: 1
+        n_sgd_threads: 1
+        fast_sgd: no
+        ret_model: no
+        seed: 20261119
+        n_epochs: 500
+        batch: no
+        verbose: no
+      rng_kind:
+      - Mersenne-Twister
+      - Inversion
+      - Rejection
+  bench_s075_r01:
+    status: success
+    embedding_source: fresh label-free fit
+    warnings: []
+    elapsed_seconds: 6.76999999999999957
+    pair_table_bytes: 39962096.0
+    source:
+      root: redacted-local-root
+      manifest: data/simulated/bench_s075_r01/manifest.yml
+      features: data/simulated/bench_s075_r01/features.csv
+      manifest_sha256: 60bd0337b62b01bd0c8cf06d76ad5de20c8beea4e1927140e4bec80464cc282a
+      feature_sha256: 8f5609e0122353a84f4d82a3a3f184db096e92e36031c2a7a77dbd798708cf2c
+      registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+    generation_seed: 20267501
+    scenario:
+      n_observations: 1000
+      n_features: 3
+      n_clusters: 8
+      variable_composition: C
+      cluster_overlap: 0.10000000000000001
+      cluster_balance: 0.05
+    settings:
+      R: 4.6.2
+      platform: x86_64-w64-mingw32
+      packages:
+        FactoMineR: '2.18'
+        cluster: 2.1.8.3
+        uwot: 0.2.5
+        ggplot2: 4.0.4
+      ordinal_levels: {}
+      famd:
+        ncp: 2
+        graph: no
+        seed: 20261119
+      famd_ordinal: Nominal indicators discard ordinal order.
+      gower:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        ordinal_scoring: Range-normalized ordered level codes
+      umap:
+        n_components: 2
+        n_neighbors: 15
+        min_dist: 0.10000000000000001
+        spread: 1.0
+        init: spectral
+        n_threads: 1
+        n_sgd_threads: 1
+        fast_sgd: no
+        ret_model: no
+        seed: 20261119
+        n_epochs: 500
+        batch: no
+        verbose: no
+      rng_kind:
+      - Mersenne-Twister
+      - Inversion
+      - Rejection
+  bench_s076_r01:
+    status: success
+    embedding_source: fresh label-free fit
+    warnings: []
+    elapsed_seconds: 6.16999999999999993
+    pair_table_bytes: 39962096.0
+    source:
+      root: redacted-local-root
+      manifest: data/simulated/bench_s076_r01/manifest.yml
+      features: data/simulated/bench_s076_r01/features.csv
+      manifest_sha256: 2e97743b651aa2c6742bdf4d3e8277c9495781c5037e800082825778f4aa8c31
+      feature_sha256: cd4faaf83f04e41bf34216bfb08ea7a9cf58180e28efd4383e2a8c9e2bd56b04
+      registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+    generation_seed: 20267601
+    scenario:
+      n_observations: 1000
+      n_features: 3
+      n_clusters: 8
+      variable_composition: C
+      cluster_overlap: 0.10000000000000001
+      cluster_balance: 1.0
+    settings:
+      R: 4.6.2
+      platform: x86_64-w64-mingw32
+      packages:
+        FactoMineR: '2.18'
+        cluster: 2.1.8.3
+        uwot: 0.2.5
+        ggplot2: 4.0.4
+      ordinal_levels: {}
+      famd:
+        ncp: 2
+        graph: no
+        seed: 20261119
+      famd_ordinal: Nominal indicators discard ordinal order.
+      gower:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        ordinal_scoring: Range-normalized ordered level codes
+      umap:
+        n_components: 2
+        n_neighbors: 15
+        min_dist: 0.10000000000000001
+        spread: 1.0
+        init: spectral
+        n_threads: 1
+        n_sgd_threads: 1
+        fast_sgd: no
+        ret_model: no
+        seed: 20261119
+        n_epochs: 500
+        batch: no
+        verbose: no
+      rng_kind:
+      - Mersenne-Twister
+      - Inversion
+      - Rejection
+  bench_s079_r01:
+    status: success
+    embedding_source: fresh label-free fit
+    warnings: []
+    elapsed_seconds: 4.5
+    pair_table_bytes: 39962096.0
+    source:
+      root: redacted-local-root
+      manifest: data/simulated/bench_s079_r01/manifest.yml
+      features: data/simulated/bench_s079_r01/features.csv
+      manifest_sha256: 2f289f9aef6e99d4f53d40ec70ef5dbb422f8775513d7cef453bb307441de643
+      feature_sha256: b25272bf0bb8569dac52b4e6b9fb430b284ca579bd267cc90148d4380cc25977
+      registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+    generation_seed: 20267901
+    scenario:
+      n_observations: 1000
+      n_features: 3
+      n_clusters: 8
+      variable_composition: O
+      cluster_overlap: 0.10000000000000001
+      cluster_balance: 0.05
+    settings:
+      R: 4.6.2
+      platform: x86_64-w64-mingw32
+      packages:
+        FactoMineR: '2.18'
+        cluster: 2.1.8.3
+        uwot: 0.2.5
+        ggplot2: 4.0.4
+      ordinal_levels:
+        ordinal_1:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+        ordinal_2:
+        - ord_1
+        - ord_2
+        - ord_3
+        - ord_4
+        - ord_5
+        - ord_6
+        - ord_7
+        - ord_8
+      famd:
+        ncp: 2
+        graph: no
+        seed: 20261119
+      famd_ordinal: Nominal indicators discard ordinal order.
+      gower:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        ordinal_scoring: Range-normalized ordered level codes
+      umap:
+        n_components: 2
+        n_neighbors: 15
+        min_dist: 0.10000000000000001
+        spread: 1.0
+        init: spectral
+        n_threads: 1
+        n_sgd_threads: 1
+        fast_sgd: no
+        ret_model: no
+        seed: 20261119
+        n_epochs: 500
+        batch: no
+        verbose: no
+      rng_kind:
+      - Mersenne-Twister
+      - Inversion
+      - Rejection
+environment:
+  R: 4.6.2
+  platform: x86_64-w64-mingw32
+  packages:
+    FactoMineR: '2.18'
+    cluster: 2.1.8.3
+    uwot: 0.2.5
+    ggplot2: 4.0.4
+    yaml: 2.3.12
+baseline_rds_sha256: 8796c968cd9c2c0c08978c5f0b984f0d9cad12902b9cbff5b762dd08a09a708b
+code_sha256:
+  runner: b7219be24baef89d79fc2552f8f59c1e201268989d57d5d494f8716a3fdca85e
+  manifest_reader: 29322817b4bd40f9b3eff2200a16373be69ddf7b3801436467433a067f340cad
+  visualization: bca94ed2bc3a8916ad5798c1889f30d37c5299203c38f03c7a7135c6607e543e
+diagnostics:
+  neighborhood_ties: Ascending observation ID
+  pair_rank_ties: Average ranks
+  extreme_ties: First pair in ascending ID order
+  percentile: 100 * (rank - 1) / (pair_count - 1)
+outputs:
+  bench_s014_r01.rds: 019d8ce851cb857083dbc21d11aa410ee8d9bd556430716bca937f3ce5395284
+  bench_s018_r01.rds: e37aed54c438fee3e91789e19d7a5657d010eb78681d0dc989b2f3d05c155a7d
+  bench_s022_r01.rds: c784049adafe02c8b7f9be8299cba7b0d6649456609091d14a1f538383a375e0
+  bench_s021_r01.rds: 660fb229ef17d475d3609e65b3fe7ab32a0f1cffaca5b238c4e7b5762c772f5c
+  bench_s062_r01.rds: 0eb4fc7cfc6596ade55450366e5c83330303bea227053730e544c59e53ea6af8
+  bench_s075_r01.rds: 7a31b2e6c0b736ae0776d629a6ff60a361c9f09eeddc775479ebb48aa58eb4c0
+  bench_s076_r01.rds: 559f662f516dfa6f4af4f51e3c5b4335a6f3d28569d8ce56c8ccfb43002aecbc
+  bench_s079_r01.rds: f50ba74bf216493508f646d1fbdb482a1e9ec0fdeebfba805bf452403b1d1ed1
+  comparison.csv: c6feccb2facf66fb9b3b1bfc44212a31a5de6f76141a74321c287e53ac191345
+reused_run:
+  id: four-case-r01
+  metadata_sha256: 3e104a8ad9152101559e32b976f0658e81ebb17e6ffb7fde1d8b4dcb67a54161

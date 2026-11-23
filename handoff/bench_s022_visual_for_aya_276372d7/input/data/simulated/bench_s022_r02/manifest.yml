@@ -1,0 +1,108 @@
+schema_version: '1.0'
+dataset_id: bench_s022_r02
+scenario_id: bench_s022
+scenario_number: 22
+repetition: 2
+scenario:
+  n_observations: 100
+  n_features: 9
+  n_clusters: 3
+  variable_composition: E
+  cluster_overlap: 0.01
+  cluster_balance: 1.0
+generation:
+  seed: 20262202
+  rng_kind:
+  - Mersenne-Twister
+  - Inversion
+  - Rejection
+features:
+- name: numeric_1
+  type: numeric
+- name: categorical_1
+  type: categorical
+  levels:
+  - cat_1
+  - cat_2
+  - cat_3
+  - cat_4
+  ordered: false
+- name: categorical_2
+  type: categorical
+  levels:
+  - cat_1
+  - cat_2
+  - cat_3
+  - cat_4
+  ordered: false
+- name: categorical_3
+  type: categorical
+  levels:
+  - cat_1
+  - cat_2
+  - cat_3
+  - cat_4
+  ordered: false
+- name: categorical_4
+  type: categorical
+  levels:
+  - cat_1
+  - cat_2
+  - cat_3
+  - cat_4
+  ordered: false
+- name: ordinal_1
+  type: ordinal
+  levels:
+  - ord_1
+  - ord_2
+  - ord_3
+  - ord_4
+  - ord_5
+  - ord_6
+  - ord_7
+  - ord_8
+  ordered: true
+- name: ordinal_2
+  type: ordinal
+  levels:
+  - ord_1
+  - ord_2
+  - ord_3
+  - ord_4
+  - ord_5
+  - ord_6
+  - ord_7
+  - ord_8
+  ordered: true
+- name: ordinal_3
+  type: ordinal
+  levels:
+  - ord_1
+  - ord_2
+  - ord_3
+  - ord_4
+  - ord_5
+  - ord_6
+  - ord_7
+  - ord_8
+  ordered: true
+- name: ordinal_4
+  type: ordinal
+  levels:
+  - ord_1
+  - ord_2
+  - ord_3
+  - ord_4
+  - ord_5
+  - ord_6
+  - ord_7
+  - ord_8
+  ordered: true
+files:
+  features:
+    path: data/simulated/bench_s022_r02/features.csv
+    sha256: 9d9a5ab5666c86906d4b1b02a7d5b7b19a7e6e025db1ec72644eb8ef56a71306
+  true_labels:
+    path: data/simulated/bench_s022_r02/true_labels.csv
+    sha256: 6eff636eed66dddf279f833fdf9365cfbccae9fd0f93cd7d4b0e04d4548a2ce3
