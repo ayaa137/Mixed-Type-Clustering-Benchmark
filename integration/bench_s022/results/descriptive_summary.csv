@@ -1,0 +1,8 @@
+"method","metric","repetitions","mean","sample_sd"
+"huang","adjusted_rand_index",5,0.434390997641904,0.136809610777767
+"gower_kproto","adjusted_rand_index",5,0.473671778395914,0.156856588048962
+"gower_pam","adjusted_rand_index",5,0.371880321840939,0.11307390834622
+"famd","local_neighborhood_preservation",5,0.427733333333333,0.0463191824913464
+"umap","local_neighborhood_preservation",5,0.619333333333334,0.0284995126663987
+"famd","global_distance_rank_agreement",5,0.586870890921754,0.101688535699008
+"umap","global_distance_rank_agreement",5,0.597413180753522,0.0928744787335709
