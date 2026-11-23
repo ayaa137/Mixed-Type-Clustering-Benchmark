@@ -1,0 +1,4 @@
+"dataset_id","file_role","relative_path","sha256"
+"bench_s022_r04","features","data/simulated/bench_s022_r04_features.csv","f26b0d8338c243fe325b4f8b8f02b8c9bd4ef0526dc4e2186f7b7a0f57e25d08"
+"bench_s022_r04","labels","data/simulated/bench_s022_r04_labels.csv","a7e636cf7d668e15106b85afe269750e312fc29bbb84c17a66a350bc4905ceed"
+"bench_s022_r04","metadata","data/simulated/bench_s022_r04_metadata.yml","fe6f0df000b9d6ca6144bcc8831128607cffba19e6a78756d8f5af067fa5e73f"

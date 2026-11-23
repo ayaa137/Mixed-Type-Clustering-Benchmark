@@ -1,0 +1,7 @@
+"unit","method","n_units","n_outright_wins","n_ties_for_first","pct_outright_wins","pct_first_including_ties"
+"dataset","huang",960,376,1,39.1666666666667,39.2708333333333
+"dataset","gower_kproto",960,305,44,31.7708333333333,36.3541666666667
+"dataset","gower_pam",960,235,44,24.4791666666667,29.0625
+"scenario","huang",96,47,0,48.9583333333333,48.9583333333333
+"scenario","gower_kproto",96,30,0,31.25,31.25
+"scenario","gower_pam",96,19,0,19.7916666666667,19.7916666666667

@@ -1,0 +1,2 @@
+scenario_id,clusters,observations,variables,variable_composition,cluster_overlap,cluster_balance,categorical_levels,ordinal_levels,repetitions,seed_start
+bench_s022,3,100,9,E,0.01,1,4,8,5,20262201

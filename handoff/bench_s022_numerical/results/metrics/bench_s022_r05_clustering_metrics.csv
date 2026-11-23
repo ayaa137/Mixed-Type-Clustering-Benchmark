@@ -1,0 +1,4 @@
+"dataset_id","method","ari","runtime_seconds","status","warnings","errors"
+"bench_s022_r05","huang",0.464926003540986,2.1,"success","",""
+"bench_s022_r05","gower_kproto",0.427304350926552,1.84,"success","",""
+"bench_s022_r05","gower_pam",0.340282523591921,0.0199999999999996,"success","",""

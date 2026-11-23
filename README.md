@@ -17,6 +17,134 @@ Phase 2 – Benchmark reproduction: Pilot 001 implementation
 
 Pilot 001 generation, validation, exploratory diagnostics, three clustering methods, and numerical evaluation using ARI are implemented.
 
+## Benchmark scenario bench_s022
+
+The validated r01–r05 bundles are already present. From the repository root, use
+the shared renv environment to check their saved results:
+
+```powershell
+Rscript tests/test_benchmark_generation.R
+```
+
+The historical registry `config/benchmark_scenarios.csv` records seeds 20262201
+through 20262205 for repetitions 1 through 5.
+
+Each bundle in `data/simulated/` uses its own prefix from `bench_s022_r01_`
+through `bench_s022_r05_`.
+`features.csv` contains 100 rows and nine variables. `labels.csv` contains
+`observation_id` and `true_cluster`, where each ID gives the 1-based row of the
+feature CSV. Use `metadata.yml` to restore factor levels and ordering. The
+`manifest.csv` records SHA-256 hashes for those three files.
+
+Composition E keeps continuous column 1 as `numeric_1`, maps columns 2–5 to four
+nominal factors with four levels each, and maps columns 6–9 to four ordered
+factors with eight levels each. Pooled type-7 empirical quantiles with right-closed
+bins and infinite outer boundaries are an **implementation assumption pending
+methodological confirmation**. Feature transformations use only the continuous
+values. MixSim applies the BarOmega target to the continuous mixture. PiLow = 1
+sets equal generating probabilities, and native sampling determines realized
+cluster counts. The remaining MixSim settings and joint row shuffle follow the
+Pilot 001 implementation.
+
+### Clustering and numerical evaluation
+
+```powershell
+Rscript tests/test_benchmark_clustering.R
+Rscript tests/test_benchmark_metrics.R
+```
+
+The clustering and evaluation runners accept a single dataset ID.
+Clustering verifies the feature and metadata SHA-256 hashes, restores factor
+types, and writes assignments and run metadata under `results/runs/`.
+Observation IDs are the 1-based feature CSV row numbers. Evaluation verifies
+the dataset and assignment hashes, matches true labels and assignments by ID,
+and writes Adjusted Rand Index scores and provenance under `results/metrics/`.
+
+Huang k-prototypes uses nominal simple matching for ordered factors and
+automatic lambda. Gower k-prototypes uses range-normalized empirical ranks
+with average ranks for ties and equal variable weights. Gower + PAM uses
+`daisy` with range-normalized ordered level codes and equal variable weights,
+followed by deterministic BUILD + SWAP. Both k-prototypes methods use 20
+starts and a 100-iteration limit, with the seed reset to the generation seed
+plus 100000 for each fit. Evaluation copies the measured clustering runtimes.
+
+Once all five repetitions pass, run `Rscript scripts/08_summarize_benchmark.R`.
+It writes `bench_s022_five_rep_summary.csv` and `bench_s022_method_summary.csv`
+under `results/metrics/`. The method summary reports descriptive statistics
+across the five independent repetitions, using sample standard deviations.
+ARI summaries use successful evaluations. Runtime summaries use all attempts.
+
+### Full benchmark plan
+
+Run `Rscript scripts/09_build_benchmark_registry.R` to build the 96-scenario
+registry and the 960-row run plan under `config/`. Run
+`Rscript tests/test_benchmark_registry.R` to verify both tables. This step only
+writes planning tables.
+
+Scenario IDs run from `bench_s001` through `bench_s096`. The ordered factors are
+K (3, 8), n (100, 1000), p (3, 9), composition (C, O, E), BarOmega (0.01, 0.1),
+and PiLow (0.05, 1), with PiLow varying fastest. This order agrees with the
+existing `bench_s022` definition and the fixture IDs in the visualization tests
+and demo. Dataset IDs append `_r01` through `_r10`. The generation seed is
+`20260000 + 100 * scenario_number + repetition`, preserving the five validated
+`bench_s022` seeds and assigning `20262206` through `20262210` to its five
+additional planned repetitions.
+
+Each composition has one numeric feature. The remaining columns follow the
+allocation in the reference paper. Nominal variables use four levels. Ordinal
+variables use eight ordered levels. Pooled empirical type-7 quantiles with
+right-closed bins and infinite outer endpoints are a project implementation
+assumption for producing approximately equal-sized levels.
+[Reference paper, Section 4.2](https://link.springer.com/article/10.1007/s11634-024-00595-5)
+
+| Composition | Nominal at p = 3 / 9 | Ordinal at p = 3 / 9 |
+|---|---:|---:|
+| C | 2 / 8 | 0 / 0 |
+| O | 0 / 0 | 2 / 8 |
+| E | 1 / 4 | 1 / 4 |
+
+The registry marks all 96 scenarios and 960 instances ready for generation
+using native MixSim. The generator passes `PiLow` explicitly, records the
+returned generating probabilities, and gives them to `simdataset` for native
+sample allocation. With `PiLow = 1`, MixSim uses equal generating probabilities.
+In local MixSim 1.1.8 tests, `PiLow = 0.05` produces unequal probabilities above
+the requested lower bound. The benchmark uses those returned probabilities and
+records the realized finite-sample cluster sizes. The reference paper describes
+one small cluster and equal remaining sizes.
+[MixSim package documentation](https://cran.csiro.au/web/packages/MixSim/refman/MixSim.html)
+
+The generation runner reads the full run plan and writes one selected dataset.
+It stops if the destination already contains any of that dataset's generation
+files. To generate a noncanonical example and run the smoke matrix:
+
+```powershell
+$benchmarkSmokeRoot = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString("N"))
+Rscript scripts/05_generate_benchmark.R bench_s087 1 $benchmarkSmokeRoot
+Rscript tests/test_benchmark_generation_smoke.R
+```
+
+### End-to-end numerical benchmark
+
+Run `Rscript tests/test_benchmark_end_to_end.R` as a gate before the canonical
+run. It tests representative C, O, and E datasets in temporary directories and
+replays all three fits without the label files. After it passes, run
+`Rscript scripts/10_run_full_benchmark.R [workers]`. The optional argument is
+the number of local R worker processes. Keep a single coordinator running at
+a time. Reported runtimes are elapsed fitting times under that worker load.
+
+The runner validates artifacts against their expected inputs and the run plan
+before reuse. It verifies the five protected `bench_s022` bundles in place.
+New stages publish their complete files without replacing existing files.
+The checkpoint at `results/runs/full_benchmark_checkpoint.csv` is updated after
+each worker batch. Reissue the same command to resume. It verifies actual files
+even when the checkpoint is stale, fills missing files when existing content
+agrees, and records invalid or mismatched artifacts for inspection.
+
+The run, method, factor, and scenario summaries and validation report are written
+under `results/metrics/` with the `full_benchmark_` prefix. ARI statistics use
+successful evaluations. Runtime statistics use fits with a recorded runtime,
+including failures. Standard deviations are sample standard deviations.
+
 ## Pilot 001 validation run
 
 Pilot 001 validates data generation before scaling to the full factorial benchmark.

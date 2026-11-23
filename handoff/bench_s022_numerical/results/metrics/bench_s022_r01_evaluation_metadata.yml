@@ -1,0 +1,54 @@
+dataset_id: bench_s022_r01
+scenario_id: bench_s022
+repetition: 1
+generation_seed: 20262201
+observations: 100
+metric:
+  name: Adjusted Rand Index (ARI)
+  function_used: mclust::adjustedRandIndex
+  label_handling: Cluster numbering is arbitrary; no relabeling is applied.
+software:
+  R: 4.6.2
+  yaml: 2.3.12
+  digest: 0.6.39
+  mclust: 6.1.3
+alignment:
+  id_column: observation_id
+  matched_rows: 100
+  method: Exact one-to-one match on IDs 1 through n; all observations retained.
+runtime_source: Clustering metadata runtime_seconds; evaluation time is excluded.
+inputs:
+  features:
+    path: data/simulated/bench_s022_r01_features.csv
+    sha256: 489a277be6c46ef0280415f4f47a03e53768631508f65f5bd4b37f918d29d18f
+  metadata:
+    path: data/simulated/bench_s022_r01_metadata.yml
+    sha256: 02a2a7a51c3da451136632be249d15667fe8d75a9be18c9b7181cd0a487b8c26
+  labels:
+    path: data/simulated/bench_s022_r01_labels.csv
+    sha256: da7e8dcce8fcbdde63cdc4627d06c16dea7c18f564bf1198dbba80835b677f5e
+  manifest:
+    path: data/simulated/bench_s022_r01_manifest.csv
+    sha256: ea12ded2f39c72be9ffbb6fa119418d3f3f06ab895129eeccb3084d895e3362a
+  assignments:
+    path: results/runs/bench_s022_r01_cluster_assignments.csv
+    sha256: 4c3ddc903ac8c6be87b9c0b7b2f04929cec1d81745ae9819b3062b80cb12ce02
+  clustering_metadata:
+    path: results/runs/bench_s022_r01_clustering_metadata.yml
+    sha256: 16bef11a13c713b52ad8aad6b98385cbfe49db6dd0c51d1671f20497d8653b0c
+methods:
+  gower_kproto:
+    status: success
+    warnings: ''
+    errors: ''
+  gower_pam:
+    status: success
+    warnings: ''
+    errors: ''
+  huang:
+    status: success
+    warnings: ''
+    errors: ''
+output:
+  path: results/metrics/bench_s022_r01_clustering_metrics.csv
+  sha256: 09f08794de68ecd53d93556301a265a37ea81568b56a7572e64bd7aaba104373

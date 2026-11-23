@@ -1,0 +1,183 @@
+dataset_id: bench_s022_r04
+scenario_id: bench_s022
+repetition: 4
+generation_seed: 20262204
+observations: 100
+clusters_requested: 3
+feature_columns:
+- numeric_1
+- categorical_1
+- categorical_2
+- categorical_3
+- categorical_4
+- ordinal_1
+- ordinal_2
+- ordinal_3
+- ordinal_4
+true_labels_used: no
+observation_id_contract: 1-based feature CSV data row number
+seed_rule: Reset generation seed + 100000 for each k-prototypes fit; PAM BUILD + SWAP
+  is deterministic.
+runtime_definition: Elapsed seconds per clustering method, including package loading,
+  seed setup and fit; PAM includes daisy; excludes file I/O.
+software:
+  R: 4.6.2
+  yaml: 2.3.12
+  digest: 0.6.39
+inputs:
+  features:
+    path: data/simulated/bench_s022_r04_features.csv
+    sha256: f26b0d8338c243fe325b4f8b8f02b8c9bd4ef0526dc4e2186f7b7a0f57e25d08
+  metadata:
+    path: data/simulated/bench_s022_r04_metadata.yml
+    sha256: fe6f0df000b9d6ca6144bcc8831128607cffba19e6a78756d8f5af067fa5e73f
+  manifest:
+    path: data/simulated/bench_s022_r04_manifest.csv
+    sha256: bb0f2192cc6ebdf10848d264d820456bfea6eafed0ee6c1b7f79d62208d79631
+methods:
+  huang:
+    method: huang
+    seed: 20362204
+    rng:
+    - Mersenne-Twister
+    - Inversion
+    - Rejection
+    parameters:
+      k: 3
+      type: huang
+      nstart: 20
+      iter.max: 100
+      init: ~
+      lambda: ~
+      na.rm: 'no'
+      keep.data: no
+      verbose: no
+    ordinal_handling: Ordered factors retained as input; Huang distance uses nominal
+      simple matching.
+    gower: ~
+    package_versions:
+      clustMixType: 0.5.2
+    status: success
+    warnings: []
+    messages: []
+    errors: []
+    effective_lambda: 0.04565380977929438
+    iterations: 3.0
+    converged: yes
+    runtime_seconds: 2.12999999999999989
+  gower_kproto:
+    method: gower_kproto
+    seed: 20362204
+    rng:
+    - Mersenne-Twister
+    - Inversion
+    - Rejection
+    parameters:
+      k: 3
+      type: gower
+      nstart: 20
+      iter.max: 100
+      init: ~
+      lambda:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      na.rm: 'no'
+      keep.data: no
+      verbose: no
+    ordinal_handling: Ordered factors use range-normalized empirical ranks with average
+      ranks for ties.
+    gower:
+      metric: kproto Gower
+      lambda:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      numeric: Range normalization
+      nominal: Simple matching
+    package_versions:
+      clustMixType: 0.5.2
+    status: success
+    warnings: []
+    messages: []
+    errors: []
+    effective_lambda:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    iterations: 7.0
+    converged: yes
+    runtime_seconds: 1.64999999999999947
+  gower_pam:
+    method: gower_pam
+    seed: ~
+    rng: ~
+    parameters:
+      daisy:
+        metric: gower
+        stand: no
+        weights:
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        - 1.0
+        type: []
+      pam:
+        k: 3
+        diss: yes
+        variant: original
+        medoids: ~
+        do.swap: yes
+        cluster.only: yes
+        keep.diss: no
+        keep.data: no
+        trace.lev: 0
+    ordinal_handling: daisy uses ordered factor level codes, then range-normalizes
+      them.
+    gower:
+      metric: daisy Gower
+      weights:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      numeric: Range normalization
+      nominal: Simple matching
+    package_versions:
+      cluster: 2.1.8.3
+    status: success
+    warnings: []
+    messages: []
+    errors: []
+    runtime_seconds: 0.02000000000000135
+output:
+  path: results/runs/bench_s022_r04_cluster_assignments.csv
+  sha256: fcbc0c182efeeee5caf7becb360888ea58b4288202ddbe4815a2e2141f0d8608
