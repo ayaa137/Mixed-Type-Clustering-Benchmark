@@ -1,0 +1,41 @@
+schema_version: '1.0'
+scenario_id: bench_s022
+registry_sha256: 06c24bb0d7c21d665170f38c3067c20dafc9a205977353f4ddf919cdf4233f70
+cases:
+  bench_s022_r01:
+    repetition: 1
+    generation_seed: 20262201
+    manifest_path: data/simulated/bench_s022_r01/manifest.yml
+    manifest_sha256: bb0d6a8bef7a1af700f9f001310bbbeeff1cfb8199297a8b1d81d575e8a8a19f
+    feature_sha256: 489a277be6c46ef0280415f4f47a03e53768631508f65f5bd4b37f918d29d18f
+    mode: archive
+    archive_path: results/visual_evaluation/cross_scenario/eight-case-r01/bench_s022_r01.rds
+    archive_sha256: c784049adafe02c8b7f9be8299cba7b0d6649456609091d14a1f538383a375e0
+  bench_s022_r02:
+    repetition: 2
+    generation_seed: 20262202
+    manifest_path: data/simulated/bench_s022_r02/manifest.yml
+    manifest_sha256: df8aae4f308dddcd1a36acbcaa6346796aac797280dfb5ef7f26d5eaa19e8831
+    feature_sha256: 9d9a5ab5666c86906d4b1b02a7d5b7b19a7e6e025db1ec72644eb8ef56a71306
+    mode: fit
+  bench_s022_r03:
+    repetition: 3
+    generation_seed: 20262203
+    manifest_path: data/simulated/bench_s022_r03/manifest.yml
+    manifest_sha256: a5817ec52168583f14f2d5ee868de7e77ba5654cb29d4e2b93a109a803e68da0
+    feature_sha256: 9be46461fd66cfe75f9a931317ce014fc234a0de94a8fecc64d2d8b503d51c42
+    mode: fit
+  bench_s022_r04:
+    repetition: 4
+    generation_seed: 20262204
+    manifest_path: data/simulated/bench_s022_r04/manifest.yml
+    manifest_sha256: 44c62d652438ec26d7cb5dc76915b9c8b49caf0f2cd6c741ecec3103a91eb9c0
+    feature_sha256: f26b0d8338c243fe325b4f8b8f02b8c9bd4ef0526dc4e2186f7b7a0f57e25d08
+    mode: fit
+  bench_s022_r05:
+    repetition: 5
+    generation_seed: 20262205
+    manifest_path: data/simulated/bench_s022_r05/manifest.yml
+    manifest_sha256: d84a4cfee7517a88b023ac2d9080cd1b9dedab73471c8efd536d83fd909dad4d
+    feature_sha256: f17f5ef146bae1f60f40d204769bdc81be4244e563cb604b50604c7e206b02bc
+    mode: fit
