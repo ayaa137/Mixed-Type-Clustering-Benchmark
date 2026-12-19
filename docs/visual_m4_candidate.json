@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "famd": {
+      "ncp": 2,
+      "graph": false
+    },
+    "umap": {
+      "n_components": 2,
+      "n_neighbors": 15,
+      "min_dist": 0.1,
+      "spread": 1,
+      "init": "spectral",
+      "n_threads": 1,
+      "n_sgd_threads": 1,
+      "fast_sgd": false,
+      "ret_model": false,
+      "seed": null,
+      "n_epochs": 500,
+      "batch": false,
+      "verbose": false,
+      "pcg_rand": true,
+      "rng_type": "pcg"
+    },
+    "fidelity": {
+      "k": 15,
+      "global": "Spearman",
+      "ties": "ascending observation ID for kNN; average ranks"
+    },
+    "ordinal": {
+      "famd": "unordered indicators",
+      "gower": "ordered range-normalized codes"
+    }
+  },
+  "contract": "2.0.0-rc1",
+  "reader": {
+    "reader.R": "2ecd7ef17044e5b856d51e5e91c93d553aeaa96fd5331741a3992e87b8f093ef",
+    "plan.R": "348f17d2082efad4711529207588e95ca7dab29d1ef1d8eee078f8070be39aa0"
+  },
+  "plan": {
+    "scenarios": "99e1f68c864237f8104866bfdedbf116493a9ce86c2b8ac619700ed8d7f3b2a7",
+    "datasets": "ce8a6fda28d558855e48e71b961381e7a8fce53c7fbccfe8bbd6147c8be7606e",
+    "clustering": "892ba75dc62cc32e78ac96ebc00a9d0c95cc12b541ae822faf0760a2d98a7f4b",
+    "embeddings": "ed6b2e99872a36fad2bde5c9070cbc93fd19a283bed65d80740baae090295519",
+    "streams": "620b14e7a59023e2b9d0e89c6eeb9cc02b464f173ea4bd457b28df7911be5a65",
+    "pilot": "398f30e39be69a50e67bfc92629b48c58a8c3c7ddce69807ef5e1ec5e2ecea8d"
+  },
+  "source": {
+    "R/benchmark_manifest.R": "29322817b4bd40f9b3eff2200a16373be69ddf7b3801436467433a067f340cad",
+    "R/benchmark_visualization.R": "72f1f756d19e0b0d626c33568738864fb01eca84af65e68bc9d818d4a7d44bf8",
+    "scripts/run_cross_scenario_visual_fidelity.R": "3d2a7c3a34c46f6cc365d40ba2c0ceb36494bfdfe5f57d1ebb4d09f992ff440a",
+    "R/visual_fidelity_publication.R": "3372a5441f726fd1e6c72afcb495a0ed870dedd470a14baf8d06ff3ec77c2532",
+    "scripts/run_visual_v2_batch.R": "e71c9620ffbcd1244e133b8f43ec27cccf863e416087dcbf6ae4367d40eb296a",
+    "R/visual_v2_input.R": "9ec95c2451b4940e94ccaebbe61c8705281871f466d6ae998d6861b34864431d",
+    "R/visual_v2_evaluation.R": "4f3ec24d18ffc14fd7d45229e0c42b457e8742a8b241ffc74f1a5ff702d4fdfa",
+    "R/visual_v2_batch.R": "06dd699f19c17a5649821222cf4663a1f26c31d560047d72152b3e29bed4c8d5",
+    "R/visual_v2_provenance.R": "49a18ed2ecebeecc6f79c5ce8d2a14cbb765fa02909694fd14b648a653ba3154"
+  },
+  "R": "R version 4.6.2 (2026-10-29 ucrt)",
+  "platform": "x86_64-w64-mingw32",
+  "packages": {
+    "FactoMineR": "2.18",
+    "uwot": "0.2.5",
+    "cluster": "2.1.8.3",
+    "yaml": "2.3.12",
+    "digest": "0.6.39",
+    "jsonlite": "2.0.0",
+    "Matrix": "1.7.6",
+    "RSpectra": "0.16.2"
+  },
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "specifications": {
+    "PROTOCOL.md": "dbf4493584249172c6a63a573a0a147b2353284e80fe857699e589e94aebd393",
+    "INTERFACE.md": "e169a0b9413be91bb2fd84780eda35a308e6a0d09d7a47346756dc4f564630ca"
+  },
+  "lock_sha256": "edea72fa1da9edd1ed3351762bac0c8be81c564138cd7ec573813ee270cdcd81",
+  "approval": "Technical GO for one worker after explicit user launch approval. Full run has not started.",
+  "workers": 1,
+  "proposed_input_root": "../CanonicalProduction",
+  "proposed_output_root": "../VisualProduction",
+  "archives": {
+    "data.zip": "48dec2f5c5ace31b25bab93343f13bb4a7ff7e499a275e36ba16a24a6aaa7746",
+    "releases.zip": "a5ae081fa428f762ad45269fcea7fe88b729b77308a58e7f067c3e579ef3ae40"
+  },
+  "batch_size": 50,
+  "certification": {
+    "datasets": 2400,
+    "verified_pilot": 10,
+    "supplement": 2,
+    "reverse_matches": 12,
+    "fresh_resumes": 12,
+    "optional_recreated_fixtures": "pending",
+    "peak_working_set_MiB": 643.6,
+    "minimum_available_MiB": 890
+  }
+}
