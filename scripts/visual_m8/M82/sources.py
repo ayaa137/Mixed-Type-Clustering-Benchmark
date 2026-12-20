@@ -4,7 +4,10 @@ sys.path.insert(0,"scripts")
 import supervise_visual_diagnostics as driver
 import supervise_visual_production as guards
 out=Path(__file__).resolve().parent
-root=out.parent
+configured = os.getenv("VISUAL_EVIDENCE_ROOT", "").strip()
+root = Path(configured).resolve() if configured else out.parent
+if configured and (not Path(configured).is_absolute() or not root.is_dir()):
+ raise SystemExit("Set VISUAL_EVIDENCE_ROOT to an existing absolute directory")
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def rows(p):

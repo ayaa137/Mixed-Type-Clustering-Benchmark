@@ -12,16 +12,7 @@ Open M7_Synthesis.docx for dissertation editing or M7_Synthesis.html for offline
 
 ## Rebuilding the synthesis
 
-Use Windows PowerShell from the approved visual worktree at the commit in M7.md. Follow the certified environment assignments in docs/visual_m63_supervisor.md for RS_EXE and R_LIBS_USER. Set M7_ARCHIVES to the directory containing both original numerical ZIPs. Retain the canonical production, M6-final, M63-final, M72, M73A and M73B sibling directories. Use the existing Python environment with NumPy 2.4.3, psutil and Pillow and the Pandoc executable supplied with Quarto. No fit or resampling command is needed.
-
-Copy only sources.py, reconcile.py, publish.py, verify.py, M7.md, print.css and README.md into an unused sibling directory named M7-reproduction. Run each stage only after its predecessor succeeds. The destination must be fresh. Do not retry a safety stop automatically.
-
-    python -B ../M7-reproduction/sources.py
-    python -B ../M7-reproduction/reconcile.py
-    python -B ../M7-reproduction/publish.py
-    python -B ../M7-reproduction/verify.py
-
-Compare numerical tables, figures and audit outputs with the release. Monitoring times and document container metadata can change between builds. Source verification checks SHA-256, canonical states and archive membership. Reconciliation reads saved deviations and checks intervals, direction counts, checkpoint keys and dataset effects. Verification checks the two report structures, embedded images, table values and source copies. Word pagination may vary with local fonts.
+Follow the portable replay guide at docs/visual_replay.md in the approved worktree. Prepare a new M74 directory with the reviewed staging tool. Do not copy the report template directly. Staging restores and checks the five figure references. Run sources.py, reconcile.py, publish.py and verify.py in order. The original source SHA-256 values refer to the certified release. Runtime logs and document metadata may differ.
 
 ## Independent integrity check
 

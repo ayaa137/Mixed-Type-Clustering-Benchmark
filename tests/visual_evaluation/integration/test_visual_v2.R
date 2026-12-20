@@ -1,3 +1,6 @@
+# Fitting integration suite for the two pinned RC1 fixtures only.
+if (!identical(Sys.getenv("VISUAL_FIXTURE_FITS"), "approved"))
+  stop("Explicit VISUAL_FIXTURE_FITS approval required")
 # Rscript --vanilla tests/visual_evaluation/integration/test_visual_v2.R HANDOFF
 source("scripts/run_visual_v2_batch.R")
 ctx <- visual_contract(commandArgs(TRUE)[1])

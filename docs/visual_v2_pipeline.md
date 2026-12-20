@@ -1,19 +1,6 @@
-# Visual evaluation, rc1
+# Visual V2 input and batch checks
 
-Use the project root and R 4.6.2 with the locked library. Set OMP_NUM_THREADS,
-MKL_NUM_THREADS and OPENBLAS_NUM_THREADS to 1. Use one process per output root.
-
-    Rscript --vanilla scripts/run_visual_v2_batch.R HANDOFF OUT fixture
-    Rscript --vanilla scripts/run_visual_v2_batch.R HANDOFF OUT pilot
-    Rscript --vanilla tests/visual_evaluation/integration/test_visual_v2.R HANDOFF
-    Rscript --vanilla tests/visual_evaluation/integration/test_visual_v1_parity.R
-
-HANDOFF contains the supplied v2 folder. Keep all config and reader bytes unchanged.
-Put trusted canonical data in its output/data/ID folder and deliver releases/ID.csv last
-under output. Validate external checksums separately. Append space-separated IDs for a
-subset. Production remains closed pending joint approval and pilot validation.
-Production mode requires VISUAL_PRODUCTION_APPROVED=yes and covers the full plan,
-including the pilot rows. Count each dataset once.
+Use the [portable replay guide](visual_replay.md) for the read-only validation path and separately authorized fixture fitting. The historical parity test is a held local file. It is not a dependency of the active reader. Never invoke a production command for validation.
 
 Keep OUT outside Git and the handoff. Each mode has separate batch CSV logs and
 one directory per ID. Missing markers mean pending. Failures cause nonzero exit.

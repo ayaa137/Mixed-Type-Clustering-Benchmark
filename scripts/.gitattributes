@@ -17,3 +17,4 @@
 /visual_m63_final_audit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /visual_m63_final_summary.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /visual_m63_report.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/prepare_visual_replay.py text eol=lf

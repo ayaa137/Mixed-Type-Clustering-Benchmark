@@ -1,6 +1,7 @@
 from sources import *
 import subprocess
 begin('report')
+assert sha(root/'VisualAnalysis-M81'/'print.css')=='8d6c8ec23c59e8cc3503ae41e313baef9a98bafcf41a92878eb51efbae673fad'
 R=rows(out/'diagnostics.csv')
 assert len(R)==28
 text="""---
@@ -66,13 +67,13 @@ for j,x in enumerate(cases):
  text+=f"\nReference W/B = {float(a['ref_ratio']):.4f}. Eligible smallest-cluster observations = {a['minority_eligible']}/{a['minority_size']}.\n\n"
 text+="""# Reproduction
 
-Use the approved visual worktree at cb3a923748403c79d298a143ec482d324d3d0c05 with the certified Windows environment, R library variables, Python, NumPy, Matplotlib, Pillow and Quarto Pandoc. Preserve the sibling production, canonical, M6, M6.3 and M8.1 directories. Verify SHA256SUMS before use. Place only the Python scripts and protocol.md in a fresh sibling directory. From the worktree run Python with -B and assertions enabled on sources.py, analysis.py, figures.py, report.py and certify.py in order, specifying each script's sibling path. Stop upon any failed check. Resource logs and rendering metadata will vary. No fitting is required.
+The M8 source baseline is 1b5741955965b20bbaf102be13ba6007074ede17. Its M7 dependency baseline is cb3a923748403c79d298a143ec482d324d3d0c05. Record any portability patch separately. Follow docs/visual_replay.md in the reviewed source bundle. Set VISUAL_EVIDENCE_ROOT to the parent of the certified analysis archives. Prepare a fresh M82 stage with scripts/prepare_visual_replay.py and run sources.py, analysis.py, figures.py, report.py and certify.py in that order from the approved worktree using Python -B and the staged paths. Preserve the canonical inputs and checkpoint trees. No fitting is required.
 
 The identities table links production and diagnostic seals. The diagnostics and clusters tables retain full precision and coverage. Differences are first minus second, with paired method contrasts followed by within-scenario contrasts. The axes table records the native panel centers and half-spans.
 """
 with (out/"M82.md").open("x",encoding="utf8") as f:f.write(text)
 pandoc=Path(os.environ["ProgramFiles"])/"Quarto"/"bin"/"tools"/"pandoc.exe"
-for ext,options in [("docx",[]),("html",["--standalone","--embed-resources","--mathml","--toc","--toc-depth=2","--css=../VisualAnalysis-M81/print.css"])]:
+for ext,options in [("docx",[]),("html",["--standalone","--embed-resources","--mathml","--toc","--toc-depth=2","--css="+str(root/"VisualAnalysis-M81"/"print.css")])]:
  with (out/("M82."+ext)).open("xb") as fp:
   p=subprocess.Popen([str(pandoc),"M82.md","-t",ext,"-o","-",*options],cwd=out,stdout=fp)
   try:

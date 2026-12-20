@@ -12,7 +12,7 @@ The audited environment uses Python 3.11.3, NumPy 2.4.3, psutil 7.2.2, Matplotli
 
 Supply the original sibling directories CanonicalProduction, VisualProduction, VisualAnalysis-M6-final, VisualAnalysis-M63-final, VisualReport-M63-final, VisualAnalysis-M72, VisualAnalysis-M73A and VisualAnalysis-M73B as required by each stage. The approved hash checks require the exact historical evidence, including supporting logs. Set M7_ARCHIVES to the directory containing both original numerical evidence archives. M74/sources.py requires that variable and omits the original workstation search fallback.
 
-For report-only reproduction use M74/README.md. Its relative figure links resolve after reconciliation. Rendered reports, scientific outputs and source evidence remain outside Git. The original source SHA-256 for M74/sources.py is ed17d0f40db7eaecf03855bdb2986aa30344b30a6ee596d24b000f2d06ef3101.
+For report-only reproduction use the [portable replay guide](../../docs/visual_replay.md) and [M74 documentation](M74/README.md). Stage the report template with the preparation tool before reconciliation. Rendered reports, scientific outputs and source evidence remain outside Git. The original source SHA-256 for M74/sources.py is ed17d0f40db7eaecf03855bdb2986aa30344b30a6ee596d24b000f2d06ef3101.
 
 For separately authorized reproduction use fresh external sibling directories and retain all source fingerprints. M72 uses analysis.py pilot, then analysis.py full, replay.py, figures.py and report.py. Supply only the four Python files and protocol.md. Compare the generated full_rng.txt to the registered digest. Never change draw call boundaries.
 
