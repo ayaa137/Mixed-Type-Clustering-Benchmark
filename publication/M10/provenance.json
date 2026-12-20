@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "90d0b9d597a87208f90c25d0191dba994e8f1de8724009a232bb69d5b082af43",
+  "private_inventory_sha256": "d7364aadbbc55306166e1c4344443bd158fc0433499a6227770b8b21521a6121",
+  "unchanged": {
+    "scripts/fit.R": "3635d216f690469e63708c41712c3428ad16f40ea18d19adc187106468ff4a1b",
+    "scripts/streams.R": "e28fc53d72c085812d790989b1e91b715da2de7419c3aafe985355f8f761df00",
+    "scripts/test_rng.R": "5d26cb675284a5292041e1f8dc4cf1f96af288d28200d3b7b3aa88efeabcbd9b",
+    "scripts/pairwise.R": "a7353eadb6911594fe228eafb60e68f86564ddd21f39d0c2f50e10e14b0b1c78",
+    "scripts/collect.py": "63e17b66dfac253b6d120c07abc6d832d4c4854752c48ca1fd1019e9adb972ca",
+    "scripts/summarize.py": "3c8e23240d15f84bf4764cff8d8c17b97f5b211bd37610f50f9ccdb6b0337ffb",
+    "scripts/select_design.py": "005defa711e19641754a9cbc8104adbe5ce3015ba4c5667baa637934aab60bad",
+    "scripts/verify.py": "34b54c0728bf5c97a9d3ae1b90380bc560c49a5cc651978d8ec9ba2fb0126b95",
+    "results/methods.csv": "acb4164659b3b7c3e3cba5f42904ebe422a5c7adea7471d4ca24e79f120e18b3",
+    "results/factors.csv": "e9c214f5e503bf89f499a00744056df6776efaa9a3998a44155c84ce55fe1c68",
+    "results/paired_summary.csv": "6065257559e82ae39bb3d1e9c9037c4d8583d4ce4e432d665ca83eb4677cb7fe",
+    "figures/02_factors.pdf": "bce53a9a0fdf831fbba4acad84277ac79ab8d6a1bc143c525ce7e2c3db3fc189",
+    "figures/02_factors.png": "805abe7652961bd7101c9154433cd3814849e0ac0ffe52493e1c19356aeb6cf7",
+    "protocol.md": "22446d56d62be3333383cb6980b8e03b498d7aa90236fb960cb59ca9d4c770b3",
+    "validation.json": "3bcf6f950df932a89c0b1a32ceb9aac0b562716ff175b750cb97c414b94a850a"
+  },
+  "original_crlf_sha256": {
+    "validation.json": "98a69812bc53dfc6344b048e45ed73337bc1da435b7bc2b0f22050a1dc6c2f6c"
+  },
+  "adaptations": {
+    "scripts/figures.py": "Uses aggregate tables only. Replaces the individual paired plot with counts from paired_summary.csv.",
+    "figures/01_paired_comparisons": "New rendering of archived counts, no re-estimation.",
+    "CAPTIONS.md": "Updated the first caption for the aggregate replacement."
+  }
+}

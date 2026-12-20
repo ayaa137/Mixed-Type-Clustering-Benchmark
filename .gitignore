@@ -7,3 +7,6 @@
 renv/library/
 renv/staging/
 .Renviron
+
+# Local original V2 tree. Only curated copies under publication are candidates.
+/v2/

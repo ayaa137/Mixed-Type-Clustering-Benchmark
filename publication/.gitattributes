@@ -1,0 +1,9 @@
+*.R text eol=lf
+*.py text eol=lf
+*.md -text
+*.csv -text
+*.json -text
+*.png binary
+*.pdf binary
+*.txt text eol=lf
+SHA256SUMS -text

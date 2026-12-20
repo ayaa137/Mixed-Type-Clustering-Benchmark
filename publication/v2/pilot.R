@@ -1,0 +1,13 @@
+source("v2/runner.R")
+path <- tempfile("fixture-")
+stopifnot(dir.create(path))
+ctx <- context(sandbox=path)
+ids <- ctx$plan$pilot$dataset_id
+stopifnot(!any(duplicated(rbind(ctx$plan$streams[state_cols],check_plan()$streams[state_cols]))))
+print(system.time(batch(ctx,ids,"generate",2L)))
+print(system.time(z <- batch(ctx,ids,"fit",2L)))
+stopifnot(nrow(z)==30,all(z$status=="success"),identical(z,batch(ctx,ids,"verify")))
+print(table(z$method))
+print(sum(nzchar(z$warnings)))
+print(sum(file.size(list.files(path,full.names=TRUE,recursive=TRUE))))
+cat("PASS temporary pilot only. No production releases.\n")

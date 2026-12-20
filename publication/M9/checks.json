@@ -1,0 +1,79 @@
+{
+  "manifests": {
+    "M9.2": {
+      "sha256": "9890034c6ae6b51b6e4ba313b346c51290604151765e6cd1138597fe744a4c61",
+      "verified": 55
+    },
+    "M9.3": {
+      "sha256": "476968ba121be2aa955c54c6800aafa1666ff87a7a2b0fcc8b9736f750da4236",
+      "verified": 8
+    },
+    "M9.4": {
+      "sha256": "6ffa523419ac3c06c1f34ea12cf58d088e4545cf4f45c51881c75233b1f6f131",
+      "verified": 7
+    },
+    "M9.5": {
+      "sha256": "a39936256f6bf98f8c6137e58206185cf4641bab0f0803a5a3d49b0f41faf843",
+      "verified": 13
+    }
+  },
+  "sources": {
+    "Meriam-V2.zip": "5413bad166428101618bfc2da8f13d790bf189109fe1190e847914951572de68",
+    "Meriam-M5.1.zip": "95f618ea90762561469b1070e606a1b8a584a97e7f983a19884f3287715927e5",
+    "M6_visual_integration.zip": "970870f5ec721c2f4b9d915b6e6c7cc88338d707795ed68c357b1b21910145ae",
+    "M7_M8_visual_integration.zip": "ff46023faeaad19efeb5fed705cf5fdaecdc2505e124183b18330d9dab8e37d0",
+    "data.zip": "48dec2f5c5ace31b25bab93343f13bb4a7ff7e499a275e36ba16a24a6aaa7746",
+    "releases.zip": "a5ae081fa428f762ad45269fcea7fe88b729b77308a58e7f067c3e579ef3ae40",
+    "run_summary.csv": "0796e042f7a90c4f783c1c176010f256b436cf7642b585fd957dcb5161f2bbe4"
+  },
+  "eligibility": {
+    "complete": 2390,
+    "undefined": 7,
+    "partial": 3
+  },
+  "common_support": 2350,
+  "ARI_CI": {
+    "endpoints": 36,
+    "valid": 10000,
+    "critical": 3.622407332503185
+  },
+  "contrast_CI": {
+    "endpoints": 72,
+    "valid": 10000,
+    "critical": 3.505248659221221
+  },
+  "minority_CI": {
+    "endpoints": 18,
+    "valid": 10000,
+    "critical": 2.9145076735730475
+  },
+  "max_abs_errors": {
+    "eligible_means": 2.220446049250313e-16,
+    "matched": 0.0,
+    "primary": 0.0,
+    "minority": 1.1102230246251565e-16,
+    "bootstrap_spot": 1.4432899320127035e-15,
+    "ARI_CI": 0.0,
+    "contrasts": 0.0,
+    "contrast_CI": 4.996003610813204e-16,
+    "minority_CI": 2.220446049250313e-16,
+    "percentiles": 0.0,
+    "factors": 1.7208456881689926e-15,
+    "geometry": 3.6637359812630166e-15,
+    "anchor_uncertainty": 0.0,
+    "cases": 0.0,
+    "case_means": 0.0
+  },
+  "bootstrap_spot_indices": [
+    17,
+    1123,
+    4068,
+    7821,
+    9974
+  ],
+  "m8_records": 259200,
+  "software": [
+    "3.13.7",
+    "2.3.3"
+  ]
+}

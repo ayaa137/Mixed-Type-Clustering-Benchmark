@@ -1,0 +1,37 @@
+{
+  "scope": "Exploratory, authorized balanced-only M10. Native PiLow .05 remains unresolved.",
+  "freeze": "5589646d789d47e2082c2915921474621e854117807eba59d193c16b3f52a797",
+  "freeze_utc": "2026-12-20T11:03:33.547828+00:00",
+  "selection_sha256": "c01182580ae6f187905c041c592a6a2e323ddad1361292d331e64b9c032f00b1",
+  "certified_integrated_sha256": "16ce7a86410c7414108fc726e85f2394349de6d18f46d6298714cc872d8f9245",
+  "certified_run_summary_sha256": "0796e042f7a90c4f783c1c176010f256b436cf7642b585fd957dcb5161f2bbe4",
+  "workers": 1,
+  "available_MiB_at_launch": 1086,
+  "results": {
+    "datasets": 24,
+    "stochastic_fits": 240,
+    "distinct_streams": 240,
+    "successful": 240,
+    "converged": 240,
+    "failures": 0,
+    "fits_with_warnings": 0,
+    "pam_references": 24,
+    "stability_pairs": 480,
+    "pam_agreements": 240,
+    "max_ari_error": 5.551115123125783e-16,
+    "factor_groups": 14
+  },
+  "checks": [
+    "Design-only registry and balanced-only constraints",
+    "Certified feature, metadata, marker and manifest hashes",
+    "Ordered canonical IDs for all partitions",
+    "RNG states independently derived and probed in forward and reverse order with state restoration",
+    "Checkpoint byte hashes and reported convergence",
+    "PAM identity, saved method configuration and assignment digest",
+    "R mclust vs exact integer pair counts",
+    "Label permutation and negative ARI fixtures",
+    "Independent recomputation of dataset, method and factor summaries"
+  ],
+  "rng_note": "State allocation and replay checked without refitting. No individual internal start is an extra trial.",
+  "max_iterations": 26
+}

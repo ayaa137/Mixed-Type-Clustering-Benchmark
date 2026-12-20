@@ -11,11 +11,17 @@
 
 Develop a reproducible benchmark for clustering and visual evaluation of mixed-type data. The project will primarily use R to reproduce the reference benchmark, compare clustering results through numerical evaluation, and investigate dimensionality reduction and visual evaluation.
 
-## Current Status
+## Numerical status
 
-Phase 2 – Benchmark reproduction: Pilot 001 implementation
+The validated V2 release covers 240 scenarios, 2,400 datasets and 7,200 clustering fits. M9 numerical and visual integration is complete. Native PiLow = 0.05 approval remains unresolved. The joint analysis is exploratory.
 
-Pilot 001 generation, validation, exploratory diagnostics, three clustering methods, and numerical evaluation using ARI are implemented.
+See the [numerical publication guide](publication/README.md) for portable source copies, aggregate results, environment pins and reproduction instructions. The protected scientific inputs are distributed separately.
+
+The [M10 stability supplement](publication/M10/README.md) covers 24 selected balanced datasets only. It reports repeatability across initializations separately from accuracy.
+
+## Historical V1 material
+
+The following pilot and S022 instructions describe earlier work. Keep these records separate from V2.
 
 ## Benchmark scenario bench_s022
 
