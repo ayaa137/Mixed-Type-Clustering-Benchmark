@@ -1,0 +1,20 @@
+# Exact visual paths only. Keep certified source bytes stable.
+/.gitattributes text eol=lf
+/run_cross_scenario_visual_fidelity.R text eol=lf
+/run_visual_v2_batch.R text eol=lf
+/supervise_visual_diagnostics.py text eol=lf
+/supervise_visual_production.py text eol=lf
+/visual_m63_cases.py text eol=lf
+/visual_m63_certify.R text eol=lf
+/visual_m63_check.py text eol=lf
+/visual_m63_negative.py text eol=lf
+/visual_m63_verify.py text eol=lf
+/visual_m6_analysis.py text eol=lf
+/visual_m6_diagnostics.R text eol=lf
+/visual_m6_figures.py text eol=lf
+/visual_m6_pilot.py text eol=lf
+/visual_m6_verify_pilot.py text eol=lf
+/visual_m63_final_audit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/visual_m63_final_summary.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/visual_m63_report.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/prepare_visual_replay.py text eol=lf

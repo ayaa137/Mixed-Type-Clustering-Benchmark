@@ -1,0 +1,7 @@
+# Exact visual paths only. Keep certified source bytes stable.
+/.gitattributes text eol=lf
+/visual_fidelity_publication.R text eol=lf
+/visual_v2_batch.R text eol=lf
+/visual_v2_evaluation.R text eol=lf
+/visual_v2_input.R text eol=lf
+/visual_v2_provenance.R text eol=lf

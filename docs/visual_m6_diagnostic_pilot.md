@@ -1,0 +1,31 @@
+# M6 complementary diagnostic pilot
+
+## Scope and reproducibility
+
+Run only in the approved visual worktree and existing R 4.6.2 environment. Use the same R_LIBS_USER as production and set RS_EXE to the Rscript executable. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS to 1. Run synthetic tests with Rscript --vanilla scripts/visual_m6_diagnostics.R (no arguments). Launch with python -B scripts/visual_m6_pilot.py. After 12 successful workers, run python -B scripts/visual_m6_verify_pilot.py ../VisualDiagnostics-pilot-YYYYMMDD-HHMMSS using the actual new directory. No output is replaced. Do not retry a safety stop automatically. An incomplete directory is evidence only.
+
+The twelve cases are purposive, one per n by p by composition cell. Both K levels, all five overlap targets and both allocation regimes are represented. Scenario 145 repetition 3 tests singleton handling. Scenario 220 tests a previously identified difficult cell. This is a validation sample with deliberate selection and cannot estimate grid-wide effects.
+
+The launcher pins the M6 archive, paired table and supervisor. It stages private copies of only the selected inputs and saved coordinates outside Git, verifying hashes against the paired table. Feature rows inherit the immutable canonical order 1 through n. Both map and label IDs must match that order exactly. No fitting, simulation or change in registered RNG states. New R processes run sequentially. The launch floor is 1024 MiB available and more than 1 GiB free disk. Sample memory, CPU, commit and paging every half second. Block further datasets on missing counters, STOP file, less than 120 MiB available or four consecutive unsafe readings under the original supervisor rule. Unsafe means less than 250 MiB, at least 90 percent committed, or less than 400 MiB together with pages out above 150/s or pages in above 1500/s. Let the active dataset finish safely. R logs include GC statistics.
+
+## Unsupervised scores
+
+All pair distances are finite and nonnegative. Embedding distances are ordinary Euclidean distances on the archived two-dimensional coordinates. The original reference is the frozen cluster::daisy equal-weight Gower distance using observed ranges for numeric and ordered codes, and nominal mismatch. Alternative RMS distance is sqrt(sum of squared contributions / active feature count). Contributions are absolute numeric difference divided by observed range, nominal mismatch (zero or one), and absolute ordered level-code difference divided by seven for the eight canonical levels. The unordered variant changes only ordinal contributions to mismatch. Omit observed constants in RMS, fail on no active features, missing data or invalid codes. Nominal-only nonnumeric compositions should give identical RMS variants. Gower is also UMAP input. FAMD uses unordered ordinal indicators. Neither alternative is universal ground truth. These comparisons condition on saved coordinates.
+
+For each observation i exclude itself. Sort ascending by distance then ascending canonical ID for exact ties. Ranks start at 1. Record a tie flag when distances at k and k+1 agree. A and B denote the first k reference and map IDs. r and s denote reference and map ranks. Require integer 1 <= k < n/2. Keep fixed 5, 10, 15, 20, 30 and relative round(.05*(n-1)) separate. Five percent holds the expected random recovery near .05 across n, giving 5 and 50. At n=100 the relative result intentionally duplicates fixed k=5. Never count that duplicate as a fresh replicate.
+
+- P_i = |A intersect B|/k. Error = 1-P_i. Both range from zero to one.
+- Under a uniform random k-subset of n-1 IDs each reference neighbor has inclusion probability c=k/(n-1). Expected intersection is k*c. Adjusted = (P_i-c)/(1-c), with expectation zero, maximum one and minimum -c/(1-c). Retain negatives. This is a chance benchmark, not a significance test.
+- I_i = sum over B minus A of (r_ij-k). L_i = sum over A minus B of (s_ij-k). Raw penalties range from zero to k*(2*n-3*k-1)/2.
+- Trust and continuity are one minus I_i and L_i respectively divided by this maximum. Average each point score across n observations for dataset values in [0,1]. Boundary tie columns give fractions of points tied.
+- Global is Pearson correlation of average ranks of the n*(n-1)/2 distinct unordered pair distances in the two geometries. Range [-1,1]. Abort for constant rank vectors. Global is repeated across k for convenience. Count once per dataset, reference and method.
+
+## Supervised diagnostics
+
+Labels enter only after unsupervised output has been written. For S = A restricted to the focal true cluster, eligible = |S|, retained = |S intersect B| and retention = retained/eligible in [0,1]. Empty S gives NA, including singleton clusters. Coverage is the finite fraction. Average finite values within cluster. Macro averages valid cluster means equally. Minority averages valid means of all clusters tied at minimum observed size. An empty average gives NA, with no substitution of a larger cluster.
+
+For every geometry W and B are arithmetic means of distances over distinct unordered same-label and different-label pairs respectively. Empty sets give NA. W/B is nonnegative, undefined if B is zero or either mean missing. Change = map ratio minus reference ratio. Positive means larger relative within-cluster spread. Pair weighting emphasizes larger clusters. Separation is independent of k and repeated only for joining. No label-based quantity is a fitting objective.
+
+## Validation
+
+Synthetic tests cover exact ties, identity, ID realignment, rank swaps, reverse trust/continuity, finite enumeration of chance overlap, alternative metrics, invalid k, separation and singletons. Compare k=15 Gower preservation and global correlation to production within 1e-10 for each method. The second program checks every point normalization, summary, cluster coverage and selected independently sorted RMS neighborhoods. It writes separate supervised and unsupervised summaries and verifies an external SHA-256 manifest. The analytical key is dataset_id, reference, method, condition and k, with observation_id or cluster added for detail tables. Expected per endpoint are 432 summary rows and 237600 point rows. Only a verified directory is eligible for pilot reporting.

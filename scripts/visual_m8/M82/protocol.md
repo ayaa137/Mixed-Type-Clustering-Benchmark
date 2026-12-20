@@ -1,0 +1,3 @@
+# M8.2 comparative case studies
+
+Use only the 14 rank-one M8.1 selections in registration order. Compare existing maps using certified Gower diagnostics at fixed k = 15. Report directed neighbor errors, rank penalties, trustworthiness, continuity, Spearman agreement and supervised retention and distance ratios. Retain all smallest clusters including ties. Exclude zero denominators only from retention and disclose eligibility. Contrast methods within datasets and registered repetitions within scenarios. Show unchanged coordinates with equal units and common label colors. Descriptive evidence only. No fitting or numerical comparison.
